@@ -174,7 +174,10 @@ Big Buck Bunny = Big Buck Bunny
 grace = النعمة
 ```
 
-Timings never change: only the text of each cue is replaced.
+Timings never change: only the text of each cue is replaced. With `mymemory`
+the terms are swapped for tokens before the request and put back afterwards, so
+a name stays exactly as you wrote it; with a model the glossary goes into the
+prompt.
 
 ## Requirements and limits
 

@@ -72,6 +72,9 @@ class MyMemoryProvider:
 
     name = "mymemory"
     endpoint = "https://api.mymemory.translated.net/get"
+    # No prompt to explain a glossary to, so terms are swapped for tokens
+    # before the request and put back afterwards.
+    protect_glossary = True
 
     def __init__(self, source: str = "en", target: str = "ar", delay: float = 0.4, verbose: bool = False):
         self.source = source
@@ -291,9 +294,19 @@ def translate_cues(
     """Translate cue text, keeping every timing exactly as it was."""
     glossary = glossary or {}
     texts = [" ".join(cue.lines).strip() for cue in cues]
+    protect = bool(glossary) and getattr(provider, "protect_glossary", False)
+    tokens: Dict[str, str] = {}
+    if protect:
+        for number, source_term in enumerate(glossary):
+            token = "QZX%dQZX" % number
+            tokens[token] = glossary[source_term]
+            texts = [text.replace(source_term, token) for text in texts]
     translated = provider.translate(texts)
     output: List[Cue] = []
     for cue, text in zip(cues, translated):
-        text = apply_glossary(text.strip(), glossary)
+        text = text.strip()
+        for token, target_term in tokens.items():
+            text = text.replace(token, target_term)
+        text = apply_glossary(text, glossary)
         output.append(Cue(cue.index, cue.start, cue.end, [text]))
     return output

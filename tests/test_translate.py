@@ -120,6 +120,33 @@ class CueTests(unittest.TestCase):
         self.assertEqual(result[0].text, "Big Buck Bunny")
 
 
+class GlossaryProtectionTests(unittest.TestCase):
+    def test_terms_survive_a_machine_pass(self):
+        cues = [Cue(1, 0.0, 1.0, ["Big Buck Bunny is here"])]
+
+        class Machine:
+            protect_glossary = True
+
+            def translate(self, texts):
+                return ["ترجمة " + text for text in texts]
+
+        result = translate.translate_cues(
+            cues, Machine(), {"Big Buck Bunny": "Big Buck Bunny"}
+        )
+        self.assertIn("Big Buck Bunny", result[0].text)
+        self.assertNotIn("QZX", result[0].text)
+
+    def test_providers_without_protection_keep_the_source_text(self):
+        cues = [Cue(1, 0.0, 1.0, ["grace is here"])]
+
+        class Model:
+            def translate(self, texts):
+                return list(texts)
+
+        result = translate.translate_cues(cues, Model(), {"grace": "النعمة"})
+        self.assertEqual(result[0].text, "النعمة is here")
+
+
 class GlossaryFileTests(unittest.TestCase):
     def test_reads_term_pairs(self):
         import tempfile
