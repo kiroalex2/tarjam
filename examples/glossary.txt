@@ -1,0 +1,5 @@
+# Arabic wording that a machine translation usually gets wrong.
+# One "term = translation" per line. Use with:
+#   tarjam translate english.srt --glossary examples/glossary.txt
+Big Buck Bunny = Big Buck Bunny
+subtitle = ترجمة

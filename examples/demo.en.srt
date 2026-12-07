@@ -1,0 +1,15 @@
+1
+00:00:00,600 --> 00:00:03,200
+This burrow under the tree is the rabbit's home in Big Buck Bunny.
+
+2
+00:00:03,400 --> 00:00:06,400
+In the morning, warm sunlight moves across the green grass.
+
+3
+00:00:06,600 --> 00:00:08,400
+The rabbit is getting ready for a new day in the forest.
+
+4
+00:00:08,600 --> 00:00:09,900
+Watch the next episode to see what happens.
